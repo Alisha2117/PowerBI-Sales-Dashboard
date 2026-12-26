@@ -1,0 +1,13 @@
+// Create each measure separately on the SampleSuperstore table
+Revenue = SUM('SampleSuperstore'[Sales])
+
+Net Profit = SUM('SampleSuperstore'[Profit])
+
+Profit Margin = DIVIDE([Net Profit], [Revenue])
+
+Loss Amount = -SUMX(FILTER('SampleSuperstore', 'SampleSuperstore'[Profit] < 0), 'SampleSuperstore'[Profit])
+
+Loss Line Share = DIVIDE(CALCULATE(COUNTROWS('SampleSuperstore'), KEEPFILTERS('SampleSuperstore'[Profit] < 0)), COUNTROWS('SampleSuperstore'))
+
+// New calculated column
+Discount Band = SWITCH(TRUE(), 'SampleSuperstore'[Discount] = 0, "Full price", 'SampleSuperstore'[Discount] <= 0.2, "1–20%", "Over 20%")
