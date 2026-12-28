@@ -1,5 +1,9 @@
 # 📊 Sales Dashboard using Power BI
 
+## Explore the data
+
+Download [report.html](report.html) and open it in a browser. Select a region to compare margins by discount band. The overall margin is 12.47%. To recreate the comparison in Power BI Desktop, import SampleSuperstore.csv as SampleSuperstore. Add the measures in [Measures.dax](Measures.dax) individually, then create Discount Band as a calculated column. Place Discount Band on matrix rows and Region on columns. Use Revenue, Net Profit and Profit Margin as values. Format both ratios as percentages.
+
 ## Project Overview
 This project presents an interactive sales dashboard created using Microsoft Power BI. It provides insights into sales performance, profit, quantity sold, and discount analysis.
 
